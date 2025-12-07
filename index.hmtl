@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$MEMECOIN — Built for Fun, Powered by Community</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at top, #1a1f3c, #05060d);
+  color: #fff;
+}
+
+/* ===== BANNER ===== */
+.banner {
+  width: 100%;
+  height: 320px;
+  position: relative;
+  overflow: visible;
+}
+
+.banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== PROFILE PICTURE ===== */
+.pfp {
+  position: absolute;
+  bottom: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: #020617;
+  overflow: hidden;
+  z-index: 10;
+  box-shadow:
+    0 0 0 4px #ffffff,
+    0 0 0 8px #020617,
+    0 8px 30px rgba(0,0,0,0.6);
+}
+
+.pfp img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* ===== HEADER ===== */
+header {
+  padding: 115px 20px 70px;
+  text-align: center;
+}
+
+header h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  background: linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+header p {
+  max-width: 640px;
+  margin: 20px auto 0;
+  font-size: 1.1rem;
+  color: #cbd5f5;
+  line-height: 1.6;
+}
+
+/* ===== BUTTONS ===== */
+.cta a {
+  display: inline-block;
+  margin: 10px;
+  padding: 14px 34px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(135deg,#6366f1,#22d3ee);
+  color: #000;
+  box-shadow: 0 0 35px rgba(99,102,241,0.5);
+}
+
+/* ===== SECTIONS ===== */
+section {
+  padding: 80px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 22px;
+  padding: 35px;
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+
+/* ===== GRID ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 26px;
+}
+
+.grid h3 {
+  margin-top: 0;
+  color: #a5b4fc;
+}
+
+/* ===== DEX SEARCH ===== */
+.search-box {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.search-box input {
+  padding: 14px 16px;
+  width: 320px;
+  max-width: 90%;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  background: #0f172a;
+  color: #fff;
+  margin-right: 10px;
+}
+
+.search-box button {
+  padding: 14px 22px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg,#22d3ee,#a78bfa);
+  color: #000;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 600px) {
+  .banner { height: 220px; }
+  .pfp {
+    width: 100px;
+    height: 100px;
+    bottom: -50px;
+    box-shadow:
+      0 0 0 3px #ffffff,
+      0 0 0 6px #020617,
+      0 5px 20px rgba(0,0,0,0.6);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BANNER + PFP -->
+<div class="banner">
+  <img src="banner.png" alt="Banner Image" />
+
+  <div class="pfp">
+    <img src="pfp.png" alt="Profile Picture" />
+  </div>
+</div>
+
+<header>
+  <h1>$MEMECOIN</h1>
+  <p>
+    Imagine a token that cares about other tokens.<br>
+Imagine a token that draws its strength from all meme token projects.<br>
+Imagine a token that researches other tokens and the entire market.<br>
+That token you’re imagining is Which Meme Should I Buy Token!
+  </p>
+  <div class="cta">
+    <a href="https://t.me/carjak ">Join Community</a>
+    <a href="#">Join Twitter (X)</a>
+  </div>
+</header>
+
+<section>
+  <h2>DEX Screener Search</h2>
+  <div class="card">
+    <p style="text-align:center;color:#cbd5f5;">
+      Paste any coin’s <strong>contract address</strong> to instantly view it on DEX Screener.
+    </p>
+    <div class="search-box">
+      <input type="text" id="caInput" placeholder="Paste Contract Address (CA)"
+        onkeypress="if(event.key === 'Enter') searchDex()" />
+      <button onclick="searchDex()">Search</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Why the Meme Coin?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>😂 Culture Beats Utility</h3>
+      <p>Meme coins win because culture spreads faster than whitepapers.</p>
+    </div>
+    <div class="card">
+      <h3>🌍 Everyone Belongs</h3>
+      <p>No barriers. No jargon. Just vibes.</p>
+    </div>
+    <div class="card">
+      <h3>⚡ Attention = Liquidity</h3>
+      <p>Memes move markets.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Roadmap (Vibes Only)</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Phase 1</h3>
+      <p>Launch. Meme. Survive.</p>
+    </div>
+    <div class="card">
+      <h3>Phase 2</h3>
+      <p>Dex.</p>
+    </div>
+    <div class="card">
+      <h3>Phase 3</h3>
+      <p>Memes become legend.</p>
+    </div>
+  </div>
+</section> 
+
+<footer>
+  © 2025 $MEMECOIN — This is a meme. Not financial advice.
+</footer>
+
+<script>
+function searchDex() {
+  const ca = document.getElementById("caInput").value.trim();
+  if (!ca) {
+    alert("Please enter a contract address");
+    return;
+  }
+  window.open(`https://dexscreener.com/search?q=${encodeURIComponent(ca)}`, "_blank");
+}
+</script>
+
+</body>
+</html>
