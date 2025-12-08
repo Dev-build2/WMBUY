@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>$WMBUY</title>
+<title>$WMSIBUY</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 
@@ -121,9 +121,31 @@ h2 {
   gap: 26px;
 }
 
-.grid h3 {
-  margin-top: 0;
-  color: #a5b4fc;
+/* ===== CONTRACT ADDRESS ===== */
+.ca-box {
+  text-align: center;
+}
+
+.ca-text {
+  margin-top: 15px;
+  font-family: monospace;
+  font-size: 0.95rem;
+  word-break: break-all;
+  background: #020617;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.copy-btn {
+  margin-top: 15px;
+  padding: 12px 26px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(135deg,#22d3ee,#a78bfa);
+  color: #000;
 }
 
 /* ===== DEX SEARCH ===== */
@@ -169,10 +191,6 @@ footer {
     width: 100px;
     height: 100px;
     bottom: -50px;
-    box-shadow:
-      0 0 0 3px #ffffff,
-      0 0 0 6px #020617,
-      0 5px 20px rgba(0,0,0,0.6);
   }
 }
 </style>
@@ -183,25 +201,35 @@ footer {
 <!-- BANNER + PFP -->
 <div class="banner">
   <img src="banner.png" alt="Banner Image" />
-
   <div class="pfp">
     <img src="pfp.png" alt="Profile Picture" />
   </div>
 </div>
 
 <header>
-  <h1>WHICH MEME SHOULD I BUY</h1>
+  <h1>WHAT MEME SHOULD I BUY</h1>
   <p>
     Imagine a token that cares about other tokens.<br>
-Imagine a token that draws its strength from all meme token projects.<br>
-Imagine a token that researches other tokens and the entire market.<br>
-That token you’re imagining is Which Meme Should I Buy Token!
+    Imagine a token that draws its strength from all meme token projects.<br>
+    Imagine a token that researches other tokens and the entire market.<br>
+    That token is <strong>Which Meme Should I Buy</strong>.
   </p>
   <div class="cta">
-    <a href="https://t.me/carjak ">Join Community</a>
+    <a href="https://t.me/carjak">Join Community</a>
     <a href="#">Join Twitter (X)</a>
   </div>
 </header>
+
+<!-- CONTRACT ADDRESS -->
+<section>
+  <h2>Contract Address</h2>
+  <div class="card ca-box">
+    <div id="contractText" class="ca-text">
+      9DVd43xU1UU7xtnNPdynPS1jMQrihapif7uHLMuYpump
+    </div>
+    <button class="copy-btn" id="copyBtn" onclick="copyCA()">Copy CA</button>
+  </div>
+</section>
 
 <section>
   <h2>DEX Screener Search</h2>
@@ -217,44 +245,8 @@ That token you’re imagining is Which Meme Should I Buy Token!
   </div>
 </section>
 
-<section>
-  <h2>Why the Meme Coin?</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>😂 Culture Beats Utility</h3>
-      <p>Meme coins win because culture spreads faster than whitepapers.</p>
-    </div>
-    <div class="card">
-      <h3>🌍 Everyone Belongs</h3>
-      <p>No barriers. No jargon. Just vibes.</p>
-    </div>
-    <div class="card">
-      <h3>⚡ Attention = Liquidity</h3>
-      <p>Memes move markets.</p>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Roadmap (Vibes Only)</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>Phase 1</h3>
-      <p>Launch. Meme. Survive.</p>
-    </div>
-    <div class="card">
-      <h3>Phase 2</h3>
-      <p>Dex.</p>
-    </div>
-    <div class="card">
-      <h3>Phase 3</h3>
-      <p>Memes become legend.</p>
-    </div>
-  </div>
-</section> 
-
 <footer>
-  © 2025 $MEMECOIN — This is a meme. Not financial advice.
+  © 2025 $WMSIBUY — This is a meme. Not financial advice.
 </footer>
 
 <script>
@@ -265,6 +257,15 @@ function searchDex() {
     return;
   }
   window.open(`https://dexscreener.com/search?q=${encodeURIComponent(ca)}`, "_blank");
+}
+
+function copyCA() {
+  const text = document.getElementById("contractText").innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copyBtn");
+    btn.innerText = "Copied ✅";
+    setTimeout(() => btn.innerText = "Copy CA", 2000);
+  });
 }
 </script>
 
